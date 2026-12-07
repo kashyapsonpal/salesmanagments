@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vada Pav Stall — Sales</title>
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div class="login-screen" id="loginScreen"><form class="login-card" id="loginForm"><h1>Vada Pav Stall</h1><p>Enter your staff PIN to access sales.</p><input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter shared PIN" required><div class="login-error" id="loginError"></div><button type="submit">Sign in</button></form></div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">V</div><div><strong>Vada Pav Stall</strong><small>Sales management</small></div></div>
+ <div class="nav-label">OVERVIEW</div>
+ <nav class="nav">
+  <button class="active" data-view="today"><span class="ico">▦</span>Today's sales</button>
+  <button data-view="week"><span class="ico">▥</span>This week</button>
+  <button data-view="month"><span class="ico">▤</span>This month</button>
+  <button data-view="year"><span class="ico">▧</span>This year</button>
+  <button data-view="settings"><span class="ico">⚙</span>Settings</button>
+ </nav>
+ <div class="side-bottom">Simple sales tracking<br>Vada Pav Stall</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="top-left"><button class="menu-toggle" onclick="toggleSidebar()">☰</button><div><div class="eyebrow">STALL DASHBOARD</div><div class="page-title" id="topTitle">Today's sales</div></div></div><div class="date-chip" id="dateChip"></div></header>
+
+ <section class="view active" id="today">
+  <div class="intro"><h1>Record a sale</h1><p>Tap plus or minus to select the items ordered.</p></div>
+  <div class="metrics"><div class="metric"><label>Today's revenue</label><strong id="todayRevenue">₹0</strong><small>Sales recorded today</small></div><div class="metric"><label>Orders</label><strong id="todayOrders">0</strong><small>Completed orders</small></div><div class="metric"><label>Items sold</label><strong id="todayItems">0</strong><small>Total quantity</small></div></div>
+  <div id="dashboardError" class="dashboard-error" role="alert" hidden></div>
+  <div class="sales-layout"><div class="menu-panel"><div class="panel-head"><h2>Menu items</h2><span id="productCount">Loading…</span></div><div class="menu-grid" id="menu"><div class="loading-state">Loading menu items…</div></div></div>
+   <aside class="panel order-panel"><h2>Current order</h2><div class="order-sub">Adjust quantities before recording</div><div class="order-lines" id="orderLines"></div><div class="total-line"><span>Total</span><span id="orderTotal">₹0</span></div><div class="pay-label">PAYMENT METHOD</div><div class="payments"><button class="pay active" data-pay="Cash">Cash</button><button class="pay" data-pay="UPI">UPI</button><button class="pay" data-pay="Other">Other</button></div><button class="record" id="record" disabled>Record sale</button><div class="hint">Records update your dashboard totals.</div></aside>
+  </div>
+  <div class="panel sales-list"><div class="panel-head"><h2>Recent sales</h2><span>Latest orders today</span></div><div id="todayRecent" class="empty-state">No sales recorded yet.</div></div>
+  <div class="panel today-chart-panel"><div class="panel-head"><h2>This week's revenue</h2><span>Sunday – Saturday</span></div><div class="chart" id="todayWeekChart"></div></div>
+ </section>
+
+ <section class="view" id="week">
+  <div class="intro"><h1>This week's performance</h1><p>Sales from Sunday through Saturday.</p></div>
+  <div class="metrics"><div class="metric"><label>Total sales</label><strong id="weekRevenue">₹0</strong><small>This week</small></div><div class="metric"><label>Daily average</label><strong id="weekAverage">₹0</strong><small>Average revenue per day</small></div><div class="metric"><label>Total orders</label><strong id="weekOrders">0</strong><small>Completed orders</small></div></div>
+  <div class="panel"><div class="panel-head"><h2>Daily sales</h2><span>Sunday – Saturday</span></div><div class="chart" id="weekChart"></div></div>
+  <div class="period-summary"><div class="panel"><h3>Most sold product</h3><div class="big-product" id="weekBest">—</div><div class="subtext" id="weekBestQty">No sales yet</div></div><div class="panel"><h3>Average order value</h3><div class="big-product" id="weekAov">₹0</div><div class="subtext">Revenue ÷ orders</div></div></div>
+ </section>
+
+ <section class="view" id="month">
+  <div class="intro"><h1>This month's performance</h1><p>Weekly sales summary for the current month.</p></div>
+  <div class="metrics"><div class="metric"><label>Total sales</label><strong id="monthRevenue">₹0</strong><small>This month</small></div><div class="metric"><label>Weekly average</label><strong id="monthAverage">₹0</strong><small>Average per calendar week</small></div><div class="metric"><label>Total orders</label><strong id="monthOrders">0</strong><small>Completed orders</small></div></div>
+  <div class="panel"><div class="panel-head"><h2>Weekly sales</h2><span>Current month</span></div><div class="chart" id="monthChart"></div></div>
+  <div class="period-summary"><div class="panel"><h3>Most sold product</h3><div class="big-product" id="monthBest">—</div><div class="subtext" id="monthBestQty">No sales yet</div></div><div class="panel"><h3>Average order value</h3><div class="big-product" id="monthAov">₹0</div><div class="subtext">Revenue ÷ orders</div></div></div>
+ </section>
+
+ <section class="view" id="year">
+  <div class="intro"><h1>This year's performance</h1><p>Monthly sales overview for the current year.</p></div>
+  <div class="metrics"><div class="metric"><label>Total sales</label><strong id="yearRevenue">₹0</strong><small>This year</small></div><div class="metric"><label>Monthly average</label><strong id="yearAverage">₹0</strong><small>Average per month</small></div><div class="metric"><label>Total orders</label><strong id="yearOrders">0</strong><small>Completed orders</small></div></div>
+  <div class="panel"><div class="panel-head"><h2>Monthly sales</h2><span>January – December</span></div><div class="chart" id="yearChart"></div></div>
+  <div class="period-summary"><div class="panel"><h3>Most sold product</h3><div class="big-product" id="yearBest">—</div><div class="subtext" id="yearBestQty">No sales yet</div></div><div class="panel"><h3>Average order value</h3><div class="big-product" id="yearAov">₹0</div><div class="subtext">Revenue ÷ orders</div></div></div>
+ </section>
+ 
+  <section class="view" id="settings">
+   <div class="intro"><h1>Settings</h1><p>Manage appearance and sales data.</p></div>
+   <div class="panel settings-panel"><div class="panel-head"><h2>Appearance</h2><span>Saved on this device</span></div><p style="font-size:13px;color:var(--muted)">Choose the theme used by this dashboard.</p><div class="theme-choice"><button id="lightMode">☀ Light mode</button><button id="darkMode">☾ Dark mode</button></div></div>
+   <div class="panel settings-panel danger-panel" style="margin-top:14px"><div class="panel-head"><h2>Delete all sales data</h2><span>Permanent action</span></div><p style="font-size:13px;color:var(--muted)">Permanently deletes every recorded order and its order items from the database. Your menu products will not be deleted.</p><button class="danger-button" id="deleteDataBtn" type="button">Delete all sales data</button><div class="delete-status" id="deleteStatus" role="status"></div></div>
+   <div class="panel settings-panel" style="margin-top:14px"><div class="panel-head"><h2>Account</h2></div><p style="font-size:13px;color:var(--muted)">Shared PIN access for stall staff.</p><button class="record" id="logoutBtn">Sign out</button></div>
+  </section>
+</main>
+<script defer src="/js/app.js"></script>
+</body></html>
